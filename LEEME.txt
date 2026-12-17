@@ -6,9 +6,9 @@ computador tiene que estar publicada en internet (por ejemplo en GitHub Pages,
 como la app de Papá Quique). Después basta abrir el enlace y tocar "Instalar".
 
 CUENTAS
-- Dueña: anamaria / amd2027
-- Empleadas: su nombre en minúscula / tienda 123
-  (la primera vez que una empleada entra, su cuenta se crea sola)
+- Empleadas: usuario = su primer nombre en minúscula; contraseña = su usuario
+  seguido de 123 (la primera vez que una empleada entra, su cuenta se crea sola).
+- La dueña recibe su usuario y contraseña aparte.
 
 INSTALAR EN UN CELULAR ANDROID
 1. Abrir el enlace de la app en Google Chrome.

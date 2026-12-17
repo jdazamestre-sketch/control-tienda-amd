@@ -198,7 +198,7 @@ function vLogin(){return `<div class="login"><form class="lbox" id="loginForm" a
   <label class="f">Contraseña<input class="in" id="lp" name="password" type="password" autocomplete="current-password" required></label>
   ${ui.loginErr?`<div class="msg bad" role="alert">${esc(ui.loginErr)}</div>`:''}
   <button class="btn big" type="submit">Entrar</button>
-  <div class="lock"><span>Cuentas de demostración<br><b>Dueña:</b> anamaria · amd2027<br><b>Empleada:</b> tu nombre en minúscula (ej. carolina) · tienda 123</span></div>
+  <div class="lock"><span><b>Empleadas:</b> en Usuario escribe tu primer nombre en minúscula. En Contraseña escribe tu usuario seguido de 123.</span></div>
   </form></div>`}
 
 function shell(content){const u=user();const n=openOrders().length;
@@ -360,7 +360,7 @@ function vStats(){
 }
 
 function vUsuarios(){
-  return `<h1>Usuarios</h1><p class="sub">Cualquier empleada puede entrar escribiendo su nombre en minúscula y la contraseña <b>tienda 123</b>; su cuenta se crea sola y aparece aquí. También puedes crear cuentas con contraseña propia. Ellas registran ventas, revisan el inventario y siguen lo que hay por hacer; no ven ventas totales, ganancias ni estadísticas.</p>
+  return `<h1>Usuarios</h1><p class="sub">Cualquier empleada puede entrar con su primer nombre en minúscula como usuario y, como contraseña, su usuario seguido de 123 (por ejemplo carolina / carolina123); su cuenta se crea sola y aparece aquí. Puedes desactivarla o cambiarle la contraseña. También puedes crear cuentas con contraseña propia. Ellas registran ventas, revisan el inventario y siguen lo que hay por hacer; no ven ventas totales, ganancias ni estadísticas.</p>
   <div class="grid g2" style="margin-top:18px;align-items:start">
   <div class="card scroll" style="padding:6px"><table class="t"><thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Acciones</span></th></tr></thead><tbody>
   ${S.users.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.u)}</td><td>${x.role==='duena'?'<span class="pill blue">Dueña</span>':'<span class="pill neu">Empleada</span>'}</td><td>${x.active?'<span class="pill ok">Activa</span>':'<span class="pill bad">Desactivada</span>'}</td><td>${x.role==='duena'?'':`<button class="btn sm alt" data-tog="${esc(x.u)}">${x.active?'Desactivar':'Activar'}</button>`}</td></tr>`).join('')}
@@ -410,8 +410,7 @@ function copyRows(rows){const tsv=rows.map(r=>r.join('\t')).join('\n');try{navig
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;
   if(f.id==='loginForm'){const u=document.getElementById('lu').value.trim().toLowerCase(),p=document.getElementById('lp').value;let x=S.users.find(y=>y.u===u);
-    if(!x&&/^[a-záéíóúñü]{2,20}$/.test(u)&&p.replace(/\s/g,'')==='tienda123'){x={u,name:u.charAt(0).toUpperCase()+u.slice(1),role:'empleada',hash:await hash(u,'tienda123'),active:true};S.users.push(x);save()}
-    if(x&&x.role==='empleada'&&x.active&&p.replace(/\s/g,'')==='tienda123'&&x.hash===await hash(u,'tienda123')){me=u;try{sessionStorage.setItem(SKEY,u)}catch(err){}ui.loginErr='';ui.view='inicio';render();return}
+    if(!x&&/^[a-záéíóúñü]{2,20}$/.test(u)&&p===u+'123'){x={u,name:u.charAt(0).toUpperCase()+u.slice(1),role:'empleada',hash:await hash(u,p),active:true};S.users.push(x);save()}
     if(!x||!x.active||x.hash!==await hash(u,p)){ui.loginErr=x&&!x.active?'Esta cuenta está desactivada. Habla con Ana María.':'Usuario o contraseña incorrectos.';render();document.getElementById('lu').value=u;return}
     me=u;try{sessionStorage.setItem(SKEY,u)}catch(err){}ui.loginErr='';ui.view='inicio';render();return}
   if(f.id==='newUser'&&isOwner()){const name=document.getElementById('nuName').value.trim(),u=document.getElementById('nuUser').value.trim().toLowerCase(),p=document.getElementById('nuPass').value;
@@ -458,7 +457,8 @@ document.addEventListener('click',e=>{
   if(b.id==='csvInv'){const rows=[['Prenda','Color','Talla','Stock','Precio','Costo']];S.P.filter(p=>p.type==='std').forEach(p=>p.colors.forEach(c=>p.sizes.forEach(s=>rows.push([p.name,c,s,stockOf(p.id,c,s),p.price,p.cost]))));copyRows(rows);return}
   if(b.id==='csvSales'){const rows=[['Venta','Fecha','Canal','Registró','Prenda','Color','Talla','Cantidad','Desde stock','Por hacer','Clienta','Pago','Total']];S.sales.forEach(s=>{const l=s.lines[0];rows.push([s.id,s.date,s.channel,nameOf(s.by),prod(l.pid).name,l.color,l.size,l.qty,l.fromStock,l.toMake,s.client,s.pay,s.total])});copyRows(rows);return}
 });
-async function init(force){if(force||!S||S.v!==4||!S.users){S=seed({owner:await hash('anamaria','amd2027'),e1:await hash('karen','tienda123'),e2:await hash('luisa','tienda123')});save()}}
+async function init(force){if(force||!S||S.v!==4||!S.users){S=seed({owner:'a20c27481047a67949c16cbd72a1e5840ada91b7988aacca29e76b4278217679',e1:await hash('karen','karen123'),e2:await hash('luisa','luisa123')});save()}
+  if(S.mig!==5){for(const x of S.users){if(x.role==='empleada'&&x.hash===await hash(x.u,'tienda123'))x.hash=await hash(x.u,x.u+'123')}S.mig=5;save()}}
 init().then(render);
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.includes('claudeusercontent')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
