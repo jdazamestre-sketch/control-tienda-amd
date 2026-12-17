@@ -1,0 +1,43 @@
+CONTROL DE TIENDA · ANA MARÍA DAZA
+==================================
+
+Esta carpeta es la app lista para instalar. Para instalarla en un celular o
+computador tiene que estar publicada en internet (por ejemplo en GitHub Pages,
+como la app de Papá Quique). Después basta abrir el enlace y tocar "Instalar".
+
+CUENTAS
+- Dueña: anamaria / amd2027
+- Empleadas: su nombre en minúscula / tienda 123
+  (la primera vez que una empleada entra, su cuenta se crea sola)
+
+INSTALAR EN UN CELULAR ANDROID
+1. Abrir el enlace de la app en Google Chrome.
+2. Tocar los tres puntos de arriba a la derecha.
+3. Elegir "Instalar app" o "Agregar a la pantalla principal".
+4. Aparece el ícono "AMD Tienda" junto a las demás apps.
+
+INSTALAR EN UN IPHONE
+1. Abrir el enlace en Safari.
+2. Tocar el botón Compartir (el cuadrito con la flecha hacia arriba).
+3. Elegir "Agregar a pantalla de inicio" y luego "Agregar".
+
+INSTALAR EN EL COMPUTADOR DE LA TIENDA (Windows)
+1. Abrir el enlace en Google Chrome o Microsoft Edge.
+2. En la barra de direcciones, tocar el ícono de instalar (una pantalla con una
+   flecha) o ir al menú > "Instalar Control de tienda".
+3. Queda un ícono en el escritorio y en el menú Inicio.
+
+IMPORTANTE SOBRE LOS DATOS
+- Por ahora cada dispositivo guarda sus propios datos. Lo que se registre en el
+  celular NO aparece solo en el computador de la tienda, ni al revés.
+- Para pasar los datos de uno a otro: entrar como anamaria > Ajustes >
+  "Descargar copia de seguridad" en un dispositivo, y en el otro
+  "Restaurar copia de seguridad" con ese archivo.
+- Hacer una copia de seguridad cada semana. Si se borran los datos del navegador,
+  se pierden los registros.
+- Para que todos los dispositivos y la página web compartan el mismo inventario
+  en tiempo real, el siguiente paso es conectar la app a un servidor o a Shopify.
+
+ACTUALIZAR LA APP
+- Al cambiar index.html, subir también sw.js con un número nuevo en la primera
+  línea (amd-tienda-v2, v3...) para que los dispositivos descarguen la versión nueva.
